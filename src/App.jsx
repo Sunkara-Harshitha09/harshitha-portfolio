@@ -1,3 +1,4 @@
+import PortfolioEnhancements from "./components/sections/PortfolioEnhancements";
 
 import { motion } from "framer-motion";
 import {
@@ -5,6 +6,7 @@ import {
   Linkedin,
   Mail,
   Download,
+  Eye,
   ArrowUpRight,
   Sparkles,
   Code2,
@@ -12,10 +14,12 @@ import {
 } from "lucide-react";
 
 import ButterflyAssistant from "./components/animations/ButterflyAssistant";
+import GeminiCopilot from "./components/GeminiCopilot";
 import About from "./components/sections/About";
 import Skills from "./components/sections/Skills";
 import Projects from "./components/sections/Projects";
 import Experience from "./components/sections/Experience";
+import Certifications from "./components/sections/Certifications";
 import Contact from "./components/sections/Contact";
 
 import "./App.css";
@@ -31,12 +35,14 @@ const fadeUp = {
 
 function App() {
   const navigation = [
-    "Home",
-    "About",
-    "Skills",
-    "Projects",
-    "Experience",
-    "Contact",
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Skills", href: "#skills" },
+    { label: "Projects", href: "#projects" },
+    { label: "Experience", href: "#experience" },
+    { label: "Certifications", href: "#certifications" },
+    { label: "GitHub", href: "#github-activity" },
+    { label: "Contact", href: "#contact" },
   ];
 
   return (
@@ -57,16 +63,21 @@ function App() {
 
           <div className="nav-links">
             {navigation.map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`}>
-                {item}
+              <a key={item.label} href={item.href}>
+                {item.label}
               </a>
             ))}
           </div>
 
-          <a href="#contact" className="nav-contact">
-            Let's Talk
+          <button
+            type="button"
+            className="nav-contact nav-copilot"
+            onClick={() => window.dispatchEvent(new Event("portfolio:open-copilot"))}
+          >
+            <Sparkles size={16} />
+            Copilot
             <ArrowUpRight size={16} />
-          </a>
+          </button>
         </motion.nav>
 
         <section className="hero" id="home">
@@ -136,6 +147,16 @@ function App() {
               <a href="#projects" className="primary-button">
                 Explore My Work
                 <ArrowUpRight size={18} />
+              </a>
+
+              <a
+                href="/resume/Harshitha_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="secondary-button view-resume-button"
+              >
+                View Resume
+                <Eye size={17} />
               </a>
 
               <a
@@ -278,13 +299,23 @@ function App() {
         <About />
         <Skills />
         <Projects />
-        <Experience />
+
+        <div id="experience" className="experience-page-section">
+          <Experience />
+        </div>
+
+        <PortfolioEnhancements />
+
         <Contact />
       </main>
 
       <ButterflyAssistant />
+      <GeminiCopilot />
     </>
   );
 }
 
 export default App;
+
+
+

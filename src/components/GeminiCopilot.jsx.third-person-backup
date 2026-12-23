@@ -1,0 +1,274 @@
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Sparkles,
+  X,
+  Send,
+  BookOpen,
+  Eye,
+  Download,
+  Bot,
+  LoaderCircle
+} from "lucide-react";
+
+const API_URL =
+  import.meta.env.VITE_COPILOT_API_URL || "http://localhost:3001";
+
+const suggestions = [
+  "Explain my YOLO11m project",
+  "What did I do at Proglint?",
+  "Explain my climate research",
+  "Help me prepare for an interview"
+];
+
+export default function GeminiCopilot() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const openCopilot = () => setOpen(true);
+    window.addEventListener("portfolio:open-copilot", openCopilot);
+
+    return () => {
+      window.removeEventListener("portfolio:open-copilot", openCopilot);
+    };
+  }, []);
+  const [mode, setMode] = useState("brief");
+  const [question, setQuestion] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const [messages, setMessages] = useState([
+    {
+      role: "assistant",
+      text: "Hiii! I'm Harshitha's Copilot 🦋 I'm powered by Gemini. Ask me about her portfolio, projects, research, or anything technical. Choose Brief or In-depth depending on how much detail you need!"
+    }
+  ]);
+
+  async function sendQuestion(value) {
+    const text = value.trim();
+
+    if (!text || loading) return;
+
+    setQuestion("");
+    setError("");
+
+    const previousMessages = messages;
+    const updatedMessages = [
+      ...previousMessages,
+      { role: "user", text }
+    ];
+
+    setMessages(updatedMessages);
+    setLoading(true);
+
+    try {
+      const history = previousMessages
+        .filter((item) => item.role === "user" || item.role === "assistant")
+        .slice(-10)
+        .map((item) => ({
+          role: item.role === "assistant" ? "model" : "user",
+          text: item.text
+        }));
+
+      const response = await fetch(`${API_URL}/api/chat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: text,
+          mode,
+          history
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to get an answer.");
+      }
+
+      setMessages((current) => [
+        ...current,
+        { role: "assistant", text: data.answer }
+      ]);
+    } catch (err) {
+      setError(
+        err.message === "Failed to fetch"
+          ? "I can't reach Gemini right now. Please check that the backend server is running."
+          : err.message
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="gemini-copilot">
+      <AnimatePresence>
+        {open && (
+          <motion.section
+            className="gemini-copilot-panel"
+            initial={{ opacity: 0, y: 25, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 260, damping: 25 }}
+            aria-label="Harshitha's Gemini Copilot"
+          >
+            <header className="gemini-copilot-header">
+              <div className="gemini-copilot-avatar">
+                <Sparkles size={22} />
+                <span>🦋</span>
+              </div>
+
+              <div className="gemini-copilot-title">
+                <h3>Harshitha's Copilot</h3>
+                <p><span /> Gemini is ready to help</p>
+              </div>
+
+              <button
+                type="button"
+                className="gemini-close"
+                onClick={() => setOpen(false)}
+                aria-label="Close Copilot"
+              >
+                <X size={20} />
+              </button>
+            </header>
+
+            <div className="gemini-copilot-welcome">
+              <span>✨</span>
+              <div>
+                <strong>Hey there, welcome!</strong>
+                <p>What would you like to explore today?</p>
+              </div>
+            </div>
+
+            <div className="gemini-mode-switch">
+              <button
+                type="button"
+                className={mode === "brief" ? "active" : ""}
+                onClick={() => setMode("brief")}
+              >
+                <Sparkles size={15} />
+                Brief
+              </button>
+
+              <button
+                type="button"
+                className={mode === "detailed" ? "active" : ""}
+                onClick={() => setMode("detailed")}
+              >
+                <BookOpen size={15} />
+                In-depth
+              </button>
+            </div>
+
+            <div className="gemini-chat-messages" aria-live="polite">
+              {messages.map((item, index) => (
+                <motion.div
+                  key={`${item.role}-${index}`}
+                  className={`gemini-message ${item.role}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  {item.role === "assistant" && (
+                    <span className="gemini-message-icon">
+                      <Bot size={15} />
+                    </span>
+                  )}
+                  <div className="gemini-message-text">{item.text}</div>
+                </motion.div>
+              ))}
+
+              {loading && (
+                <div className="gemini-typing">
+                  <LoaderCircle size={17} className="gemini-spinner" />
+                  Your Copilot is thinking...
+                </div>
+              )}
+            </div>
+
+            {error && (
+              <div className="gemini-error" role="alert">
+                {error}
+              </div>
+            )}
+
+            <div className="gemini-suggestions">
+              {suggestions.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  disabled={loading}
+                  onClick={() => sendQuestion(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+
+            <div className="gemini-resume-actions">
+              <a
+                href="/resume/Harshitha_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Eye size={16} />
+                View Resume
+              </a>
+
+              <a
+                href="/resume/Harshitha_Resume.pdf"
+                download="Harshitha_Sunkara_Resume.pdf"
+              >
+                <Download size={16} />
+                Download Resume
+              </a>
+            </div>
+
+            <form
+              className="gemini-chat-form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                sendQuestion(question);
+              }}
+            >
+              <input
+                value={question}
+                onChange={(event) => setQuestion(event.target.value)}
+                placeholder="Ask me anything..."
+                aria-label="Ask Copilot a question"
+                maxLength={2000}
+              />
+
+              <button
+                type="submit"
+                disabled={loading || !question.trim()}
+                aria-label="Send message"
+              >
+                <Send size={18} />
+              </button>
+            </form>
+
+            <p className="gemini-copilot-footer">
+              Made with curiosity & a little sparkle ✦
+            </p>
+          </motion.section>
+        )}
+      </AnimatePresence>
+
+      <motion.button
+        type="button"
+        className="gemini-copilot-launcher"
+        onClick={() => setOpen((value) => !value)}
+        whileHover={{ y: -4, scale: 1.04 }}
+        whileTap={{ scale: 0.95 }}
+        aria-label={open ? "Close Copilot" : "Open Copilot"}
+      >
+        {open ? <X size={22} /> : <Sparkles size={22} />}
+        {!open && <span>Ask Copilot 🦋</span>}
+      </motion.button>
+    </div>
+  );
+}

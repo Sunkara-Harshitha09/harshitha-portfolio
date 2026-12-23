@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import {
   MapPin,
@@ -28,125 +27,109 @@ const interests = [
     icon: Palette,
     title: "UI / UX Design",
     description:
-      "Interested in creating clean, intuitive and responsive digital experiences.",
+      "Creating clean, intuitive and responsive digital experiences.",
   },
   {
     icon: Lightbulb,
     title: "Continuous Learning",
     description:
-      "Enjoy learning new technologies, experimenting and turning ideas into projects.",
+      "Learning new technologies, experimenting and turning ideas into projects.",
   },
 ];
+
+const reveal = {
+  hidden: { opacity: 0, y: 35 },
+  visible: { opacity: 1, y: 0 },
+};
 
 export default function About() {
   return (
     <section className="about-section" id="about">
       <div className="about-container">
+
         <motion.div
           className="about-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
         >
           <span className="section-eyebrow">01 / ABOUT ME</span>
-
-          <h2>
-            A little about <span>me.</span>
-          </h2>
-
-          <p>
-            The person behind the ideas, experiments and projects.
-          </p>
+          <h2>A little about <span>me.</span></h2>
+          <p>The person behind the ideas, experiments and projects.</p>
         </motion.div>
 
-        <div className="about-grid">
-          <motion.div
-            className="about-intro-card"
-            initial={{ opacity: 0, x: -35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="about-card-label">
-              <Sparkles size={16} />
-              GET TO KNOW ME
+        <motion.div
+          className="about-intro-card"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
+          <div className="about-card-label">
+            <Sparkles size={17} />
+            GET TO KNOW ME
+          </div>
+
+          <h3>
+            Hello! I'm <span>Harshitha Sunkara.</span>
+          </h3>
+
+          <p>
+            I'm pursuing my B.Tech in Computer Science and Engineering,
+            specializing in Artificial Intelligence and Machine Learning.
+          </p>
+
+          <p>
+            I enjoy working on computer vision, AI-powered applications
+            and software development. My internship and research
+            experiences have helped me understand how technology can
+            solve practical problems.
+          </p>
+
+          <p>
+            Alongside engineering, I am interested in UI/UX design
+            and building digital experiences that are simple,
+            accessible and visually consistent.
+          </p>
+
+          <div className="about-location">
+            <MapPin size={18} />
+            Bengaluru, India
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="about-info-card about-education-below"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
+          <div className="info-icon">
+            <GraduationCap size={25} />
+          </div>
+
+          <div className="education-content">
+            <span className="info-label">EDUCATION</span>
+            <h3>B.Tech CSE — Artificial Intelligence & Machine Learning</h3>
+            <p>Alliance University, Bengaluru</p>
+            <div className="info-footer">
+              <span>2023 – 2027</span>
+              <span>CGPA: 9.0</span>
             </div>
-
-            <h3>
-              Hello! I'm <span>Harshitha Sunkara.</span>
-            </h3>
-
-            <p>
-              I'm pursuing my B.Tech in Computer Science and
-              Engineering, specializing in Artificial Intelligence
-              and Machine Learning at Alliance University.
-            </p>
-
-            <p>
-              I enjoy working on computer vision, AI-powered
-              applications and software development. My internship
-              and research experiences have helped me understand
-              how technology can solve practical problems.
-            </p>
-
-            <p>
-              Alongside engineering, I am interested in UI/UX design
-              and building digital experiences that are simple,
-              accessible and visually consistent.
-            </p>
-
-            <div className="about-location">
-              <MapPin size={18} />
-              Bengaluru, India
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="about-side"
-            initial={{ opacity: 0, x: 35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="about-photo-card">
-              <img
-                src="/images/harshitha.jpeg"
-                alt="Harshitha Sunkara"
-                className="about-photo"
-              />
-
-              <div className="about-photo-caption">
-                <span>HARSHITHA SUNKARA</span>
-                <p>Learning · Building · Growing</p>
-              </div>
-            </div>
-
-            <div className="about-info-card">
-              <div className="info-icon">
-                <GraduationCap size={24} />
-              </div>
-
-              <span className="info-label">EDUCATION</span>
-
-              <h3>B.Tech CSE — AI & ML</h3>
-
-              <p>
-                Alliance University, Bengaluru
-              </p>
-
-              <div className="info-footer">
-                <span>2023 – 2027</span>
-                <span>CGPA: 8.9</span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
 
         <motion.div
           className="interests-section"
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
         >
           <div className="interests-heading">
             <span className="section-eyebrow">WHAT DRIVES ME</span>
@@ -161,10 +144,14 @@ export default function About() {
                 <motion.article
                   className="interest-card"
                   key={item.title}
-                  initial={{ opacity: 0, y: 25 }}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: index * 0.12,
+                  }}
+                  whileHover={{ y: -8, scale: 1.02 }}
                 >
                   <div className="interest-icon">
                     <Icon size={23} />
@@ -182,6 +169,7 @@ export default function About() {
             })}
           </div>
         </motion.div>
+
       </div>
     </section>
   );

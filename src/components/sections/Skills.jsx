@@ -7,10 +7,8 @@ import {
   Database,
   Cloud,
   Eye,
-  Wrench,
   Palette,
   Terminal,
-  Sparkles,
   ArrowUpRight,
 } from "lucide-react";
 
@@ -141,34 +139,6 @@ function Skills() {
           </p>
         </motion.div>
 
-
-        {/* Featured strip */}
-
-        <motion.div
-          className="skills-banner"
-          initial={{ opacity: 0, scale: 0.97 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-        >
-          <div className="banner-icon">
-            <Sparkles size={30} />
-          </div>
-
-          <div className="banner-content">
-            <span>MY TECHNICAL FOCUS</span>
-            <h3>Engineering intelligence. Designing experiences.</h3>
-            <p>
-              Exploring the intersection of AI, Computer Vision
-              and software development.
-            </p>
-          </div>
-
-          <div className="banner-decoration">
-            <BrainCircuit size={100} />
-          </div>
-        </motion.div>
-
-
         {/* Skills grid */}
 
         <div className="skills-grid">
@@ -234,28 +204,7 @@ function Skills() {
             );
           })}
 
-        </div>
-
-
-        {/* Bottom note */}
-
-        <motion.div
-          className="skills-bottom-note"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
-          <Wrench size={18} />
-
-          <p>
-            Always learning, experimenting and building something new.
-          </p>
-
-          <Sparkles size={18} />
-
-        </motion.div>
-
-      </div>
+        </div></div>
 
     </section>
   );

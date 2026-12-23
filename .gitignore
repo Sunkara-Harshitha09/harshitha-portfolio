@@ -22,3 +22,25 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Build output
+dist/
+build/
+
+# Local backup files
+*.backup
+*.before-layout-backup
+*.model-backup
+*.errorlog-backup
+*.parse-error-backup
+*.lumi-backup
+*.logo-backup
