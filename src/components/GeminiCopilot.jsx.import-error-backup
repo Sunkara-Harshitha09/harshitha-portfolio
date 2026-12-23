@@ -12,8 +12,7 @@ import {
   Heart,
 } from "lucide-react";
 
-const API_URL =
-  import.meta.env.VITE_COPILOT_API_URL || "http://localhost:3001";
+const CHAT_ENDPOINT = "/.netlify/functions/chat";
 
 const suggestions = [
   "Who is Harshitha?",

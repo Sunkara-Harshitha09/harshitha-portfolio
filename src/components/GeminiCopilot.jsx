@@ -72,7 +72,7 @@ export default function GeminiCopilot() {
           text: item.text
         }));
 
-      const response = await fetch(`${API_URL}/api/chat`, {
+      const response = await fetch(CHAT_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
