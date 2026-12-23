@@ -44,3 +44,6 @@ build/
 *.parse-error-backup
 *.lumi-backup
 *.logo-backup
+
+# Local Netlify folder
+.netlify
