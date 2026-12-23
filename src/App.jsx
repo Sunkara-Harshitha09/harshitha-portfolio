@@ -257,7 +257,7 @@ function App() {
             >
               <div className="profile-avatar">
                 <img
-                  src="/images/harshitha.jpeg"
+                  src="/images/harshitha-profile.jpg"
                   alt="Harshitha Sunkara"
                 />
               </div>
