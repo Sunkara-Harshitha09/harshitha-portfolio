@@ -1,4 +1,4 @@
-
+﻿
 import { GoogleGenAI } from "@google/genai";
 
 const portfolioKnowledge = `
@@ -167,7 +167,7 @@ export const handler = async (event) => {
     const ai = new GoogleGenAI({ apiKey });
 
     const response = await ai.models.generateContent({
-      model: process.env.GEMINI_MODEL || "gemini-3.8-flash",
+      model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
       contents: [
         ...safeHistory,
         {
@@ -207,3 +207,4 @@ export const handler = async (event) => {
     });
   }
 };
+

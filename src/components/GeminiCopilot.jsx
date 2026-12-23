@@ -1,3 +1,4 @@
+﻿const CHAT_ENDPOINT = "/.netlify/functions/chat";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -84,7 +85,18 @@ export default function GeminiCopilot() {
         })
       });
 
-      const data = await response.json();
+      const rawResponse = await response.text();
+
+let data;
+try {
+  data = JSON.parse(rawResponse);
+} catch {
+  throw new Error(`Backend error (${response.status}): ${rawResponse.slice(0, 250)}`);
+}
+
+if (!response.ok) {
+  throw new Error(data.error || data.message || "Gemini request failed");
+}
 
       if (!response.ok) {
         throw new Error(data.error || "Unable to get an answer.");
@@ -252,3 +264,5 @@ export default function GeminiCopilot() {
     </div>
   );
 }
+
+
